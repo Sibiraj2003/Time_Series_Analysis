@@ -58,7 +58,7 @@ def stats(df):
     Returns
     -------
     None
-    Saves PNG image to .\\outputs\\stats.png
+    Saves PNG image to .\\images\\stats.png
     """
     seasonal_add = seasonal_decompose(df['Passengers'], model='additive', period=12)
     seasonal_add.plot()
@@ -66,7 +66,7 @@ def stats(df):
     seasonal_mul = seasonal_decompose(df['Passengers'], model='multiplicative', period=12)
     seasonal_mul.plot()
 
-    plt.savefig('.\\outputs\\stats.png')
+    plt.savefig('.\\images\\stats.png')
     plt.close()
 
 
@@ -86,7 +86,7 @@ def smooth(df):
     Returns
     -------
     None
-    Saves plot to .\\outputs\\MA_EWMA.png
+    Saves plot to .\\images\\MA_EWMA.png
     """
     df['MA_12'] = df['Passengers'].rolling(window=12).mean()
     df['EWMA_0.1'] = df['Passengers'].ewm(alpha=0.1).mean()
@@ -96,7 +96,7 @@ def smooth(df):
     plt.plot(df['MA_12'], label='MA 12', color='red')
     plt.plot(df['EWMA_0.1'], label='EWMA 0.1', color='green')
     plt.legend()
-    plt.savefig('.\\outputs\\MA_EWMA.png')
+    plt.savefig('.\\images\\MA_EWMA.png')
     plt.close()
 
 
@@ -185,7 +185,7 @@ def arima_vs_sarima(df):
     plt.legend()
 
     plt.tight_layout()
-    plt.savefig('.\\outputs\\arima_vs_sarima.png')
+    plt.savefig('.\\images\\arima_vs_sarima.png')
     plt.close()
 
     return test, arima_forecast, sarima_forecast
