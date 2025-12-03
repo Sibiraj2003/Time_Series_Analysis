@@ -1,0 +1,7 @@
+{
+    "data_path": "data/airline-passengers.csv",
+    "output_path": "outputs/",
+    "arima_order": [1,1,1],
+    "sarima_order": [1,1,1,12],
+    "train_test_split": 12
+}
